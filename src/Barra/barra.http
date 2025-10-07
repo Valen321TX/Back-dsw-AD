@@ -1,0 +1,49 @@
+### Obtener todos las barras
+GET http://localhost:3000/api/barra
+
+
+### POST una barra
+# @name createBarraClass
+
+POST http://localhost:3000/api/barra
+Content-Type: application/json
+
+{
+  "nombreB": "Barra B",
+  "tipoBebida": "cerveza",
+  "montoB": 1234,
+  "foto": "algoo.jpg",
+  "zona": 1
+}
+
+### POST una barra
+# @name createBarraClass2
+
+POST http://localhost:3000/api/barra
+Content-Type: application/json
+
+{
+  "nombreB": "Barraaaa B",
+  "tipoBebida": "cervezaa",
+  "montoB": 12345,
+  "foto": "algooo.jpg",
+  "zona": 1
+}
+
+### ID
+@id = {{createBarraClass.response.body.data.id}}
+
+### Obtener una barra por ID
+
+GET http://localhost:3000/api/barra/{{id}}
+
+### Actualizar una barra existente
+PUT http://localhost:3000/api/barra/{{id}}
+Content-Type: application/json
+
+{
+  "nombreB": "Barra actualizada"
+}
+
+### Eliminar una barra
+DELETE http://localhost:3000/api/barra/{{id}}

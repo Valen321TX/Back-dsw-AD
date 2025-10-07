@@ -1,0 +1,49 @@
+# Build Script para Render
+services:
+  - type: web
+    name: tp-dsw-backend
+    env: node
+    plan: free
+    buildCommand: pnpm install && pnpm build
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_HOST
+        fromDatabase:
+          name: tp-dsw-database
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: tp-dsw-database
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: tp-dsw-database
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: tp-dsw-database
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: tp-dsw-database
+          property: database
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://your-frontend-app.render.com
+      - key: BASE_URL
+        value: https://tp-dsw-backend.render.com
+      - key: UPLOAD_PATH
+        value: public/uploads
+      - key: MAX_FILE_SIZE
+        value: 5242880
+
+  - type: pserv
+    name: tp-dsw-database
+    plan: free
+    databaseName: tp_dsw_production
+    user: tp_dsw_user
